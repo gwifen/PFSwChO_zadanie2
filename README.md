@@ -17,16 +17,16 @@
 ## Aplikacja została wdrożona w klastrze Minikube z wykorzystaniem następujących zasobów Kubernetes:
 
 ## Backend
-- Deployment (2 repliki – zapewnienie dostępności),
-- Service (ClusterIP) – komunikacja wewnątrz klastra,
-- Secret – dane wrażliwe (JWT, dane do bazy).
+- Deployment (2 repliki – zapewnienie dostępności)
+- Service (ClusterIP) – komunikacja wewnątrz klastra
+- Secret – dane wrażliwe (JWT, dane do bazy)
 ## Baza danych
-- StatefulSet – MongoDB jako komponent stanowy,
-- Headless Service – stabilna nazwa DNS,
-- Secret – dane logowania do bazy.
+- StatefulSet – MongoDB jako komponent stanowy
+- Headless Service – stabilna nazwa DNS
+- Secret – dane logowania do bazy
 ## Frontend
 - Deployment (2 repliki),
-- Service (ClusterIP) – wystawienie aplikacji frontendowej.
+- Service (ClusterIP) – wystawienie aplikacji frontendowej
 ## Dostęp zewnętrzny
 - Ingress – routing ruchu HTTP  
 
@@ -54,8 +54,20 @@ dodano następujący wpis do pliku `/etc/hosts`:
 ```
 127.0.0.1 brilliantapp.zad
 ```
+oraz zmieniono typ `ingress-nginx-controller` z `NodePort` na `LoadBalancer`:
+```bash
+kubectl patch svc ingress-nginx-controller -n ingress-nginx -p '{"spec": {"type": "LoadBalancer"}}'
+```
 
 # 3. Ilustracji
+
+<img width="1912" height="759" alt="image" src="https://github.com/user-attachments/assets/b4882acd-9a58-4104-9fb7-6ee53d897020" />  
+
+<img width="1912" height="759" alt="image" src="https://github.com/user-attachments/assets/75ca039d-3127-482b-b88e-3bd5ad89c0d0" />  
+
+<img width="742" height="442" alt="image" src="https://github.com/user-attachments/assets/c9210101-6030-4348-bbfa-7c9f600dfb2a" />  
+
+<img width="938" height="165" alt="image" src="https://github.com/user-attachments/assets/81d50aa3-1e04-45fd-8cb9-b731901c67c1" />  
 
 
 ---
@@ -102,6 +114,8 @@ readinessProbe:
   periodSeconds: 10
 ```
 # 3. Ilustracji
+<img width="1912" height="948" alt="image" src="https://github.com/user-attachments/assets/38c0cedc-ee62-48d7-a2ba-793e337f815f" />
+
 
 # Sondy Kubernetes - uzasadnienia
 W konfiguracji backendu zastosowano sondy `readinessProbe` oraz `livenessProbe`.  
